@@ -1,0 +1,34 @@
+gestion des inscriptions, publications des résultats académiques à ULCK.
+Le portail doit permettre de remplir un formulaire pour les étudiants qui viennent s'inscrire et générer un numéro matricule pour chaque étudiant en fonction des options ex: MED123-004-23. (Accès apparitaire)
+Permettre d'y partager les différents communiqués sur les journées culturelles, pédagogique etc... (Accès secrétariat) 
+Création d'un reçu pour tout paiement et paiement de façon électronique (Mpesa, Orange money, equity bdcd) des enseignants afin de garder toutes traces (accès gestion et finance) 
+Les étudiants doivent pouvoir se connecter ou créer un compte. Pour la création du compte, le numéro matricule doit correspondre à celui délivré par l'université sinon la création du compte sera impossible. 
+Ils doivent également pouvoir vérifier l'horaire des cours, des examens et différents communiqués 
+Et en fin, pour tout ceux en ordre avec les frais, pouvoir vérifier les résultats une fois disponibles.
+Les enseignants pourront ainsi envoyer (au secrétariat) ou remplir les résultats des examens de chaque étudiant en fonction des promotions
+
+BUT DU PORTAIL : 
+‌Facilité et automatiser les tâches comme le remplissage de données pour l'inscription des étudiants tout en continuant à le faire manuellement pour avoir les documents en deux formats ;
+‌Éviter aux étudiants d'avoir à se déplacer pour la vérification des résultats;
+‌Éviter les erreurs liés aux frais comme c'est fût le cas pendant l'année académique 2024-2025 où on a pu voir que certains qui avaient déjà fini les frais de retrouver avec des dettes liés probablement à une erreur involontaire humaine;
+‌permettre la paie des enseignants via mobile money pour garder les traces des transactions.
+‌Voir les statistiques globales (nombre d’inscrits, paiement, résultats publiés)
+‌Historique des opérations pour chaque acteur du système
+‌Messagerie interne entre :Étudiants et secrétariat, Étudiants et enseignants, Notifications pour les frais, examens, Restaurer ou suspendre des comptes etc.
+TECHNOLOGIES À UTILISER:
+‌ Backend (logique métier, base de données, API);
+PHP (Laravel) ou Node.js (Express);
+Base de données : MySQL / MariaDB;
+‌ORM : Eloquent (Laravel) ou Sequelize (Node.js);
+‌API REST pour permettre une future appli mobile;
+Frontend (interface utilisateur);
+‌HTML5 / CSS3 / JavaScript;
+‌Framework CSS : Bootstrap ou Tailwind CSS (modernes et responsives);
+‌JavaScript dynamique : Vanilla JS ou Vue.js (facile à intégrer);
+ Base de données (structure possible)
+‌Table etudiants : id, nom, matricule, option, promotion, email, mot de passe, etc.;
+‌Table utilisateurs : login, rôle (étudiant, enseignant, finance, secrétariat, admin);
+‌Table paiements : montant, date, reçu, étudiant_id;
+‌Table notes : étudiant_id, matière, note, enseignant_id, année;
+‌Table communiques : titre, contenu, date_publication, cible;
+‌Table horaires : promotion, jour, heure, matière, salle;

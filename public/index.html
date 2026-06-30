@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portail Académique ULCK | Université Libre du Congo-Kivu</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            title: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Alpine.js CDN -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="min-h-screen flex flex-col justify-between" x-data="portalApp()">
+
+  <!-- NAVBAR -->
+  <nav class="glass-panel mx-4 mt-4 px-6 py-4 flex flex-col md:flex-row justify-between items-center z-10">
+    <div class="flex items-center gap-3 mb-4 md:mb-0 cursor-pointer" @click="activeTab = 'home'">
+      <div class="h-10 w-10 rounded-lg bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-white shadow-lg">
+        <i class="fa-solid fa-graduation-cap text-xl"></i>
+      </div>
+      <div>
+        <h1 class="title-font text-xl font-bold tracking-tight text-white">PORTAIL <span class="text-gradient">ULCK</span></h1>
+        <p class="text-xs text-gray-400">Université Libre du Congo-Kivu</p>
+      </div>
+    </div>
+    
+    <div class="flex flex-wrap gap-2 md:gap-4">
+      <button @click="activeTab = 'home'; fetchPublicData()" :class="activeTab === 'home' ? 'text-white border-cyan-500 bg-white/5' : 'text-gray-400 border-transparent hover:text-white'" class="px-4 py-2 text-sm font-medium rounded-lg border transition-all duration-200">
+        <i class="fa-solid fa-house mr-2"></i>Accueil
+      </button>
+      <button @click="activeTab = 'pre-register'" :class="activeTab === 'pre-register' ? 'text-white border-cyan-500 bg-white/5' : 'text-gray-400 border-transparent hover:text-white'" class="px-4 py-2 text-sm font-medium rounded-lg border transition-all duration-200">
+        <i class="fa-solid fa-file-signature mr-2"></i>Pré-inscription
+      </button>
+      <button @click="activeTab = 'activate'" :class="activeTab === 'activate' ? 'text-white border-cyan-500 bg-white/5' : 'text-gray-400 border-transparent hover:text-white'" class="px-4 py-2 text-sm font-medium rounded-lg border transition-all duration-200">
+        <i class="fa-solid fa-user-plus mr-2"></i>Créer mon compte
+      </button>
+      <button @click="activeTab = 'login'" :class="activeTab === 'login' ? 'text-white border-cyan-500 bg-white/5' : 'text-gray-400 border-transparent hover:text-white'" class="px-4 py-2 text-sm font-medium rounded-lg border transition-all duration-200">
+        <i class="fa-solid fa-right-to-bracket mr-2"></i>Connexion
+      </button>
+    </div>
+  </nav>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8">
+    
+    <!-- ALERTES GLOBAL -->
+    <div x-show="alert.show" x-transition class="mb-6 p-4 rounded-lg flex items-center justify-between shadow-lg" :class="alert.type === 'success' ? 'bg-emerald-950/80 border border-emerald-500/30 text-emerald-300' : 'bg-red-950/80 border border-red-500/30 text-red-300'">
+      <div class="flex items-center gap-3">
+        <i :class="alert.type === 'success' ? 'fa-solid fa-circle-check text-xl' : 'fa-solid fa-circle-exclamation text-xl'"></i>
+        <span x-text="alert.message" class="text-sm font-medium"></span>
+      </div>
+      <button @click="alert.show = false" class="text-current hover:opacity-80">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- 1. ACCUEIL (OFFICIEL & PUBLIC) -->
+    <div x-show="activeTab === 'home'" x-transition class="space-y-8">
+      <!-- Hero Banner -->
+      <div class="glass-panel p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 pulse-glow-border">
+        <div class="space-y-4 max-w-2xl">
+          <span class="px-3 py-1 bg-cyan-500/10 text-cyan-400 text-xs font-semibold rounded-full border border-cyan-500/20 uppercase tracking-wider">Portail Académique</span>
+          <h2 class="title-font text-3xl md:text-5xl font-extrabold text-white leading-tight">
+            Bienvenue sur le portail numérique <span class="text-gradient">ULCK</span>
+          </h2>
+          <p class="text-gray-300 text-base md:text-lg leading-relaxed">
+            Gérez vos inscriptions physiques et en ligne, consultez les horaires de cours et d'examens en temps réel, payez vos frais électroniquement par Mobile Money, et accédez en toute sécurité à vos bulletins et cotes académiques.
+          </p>
+          <div class="flex gap-4 pt-2">
+            <button @click="activeTab = 'pre-register'" class="px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-500 hover:opacity-90 text-white font-semibold rounded-lg shadow-lg shadow-cyan-500/20 transition-all">
+              Pré-inscription en ligne
+            </button>
+            <button @click="activeTab = 'login'" class="px-6 py-3 bg-white/5 border border-white/10 hover:bg-white/10 text-white font-semibold rounded-lg transition-all">
+              Se connecter
+            </button>
+          </div>
+        </div>
+        <div class="hidden md:flex justify-center items-center">
+          <i class="fa-solid fa-building-columns text-[150px] text-gradient opacity-80 text-glow"></i>
+        </div>
+      </div>
+
+      <!-- Communiqués & Horaires -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Horaires (2 cols sur large) -->
+        <div class="lg:col-span-2 glass-panel p-6 space-y-6">
+          <div class="flex justify-between items-center border-b border-white/5 pb-4">
+            <h3 class="title-font text-xl font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-calendar-days text-cyan-400"></i> Horaires & Examens
+            </h3>
+            <select x-model="scheduleFilter" @change="fetchSchedules()" class="glass-input px-3 py-1.5 text-xs text-white">
+              <option value="Tous">Toutes les Promotions</option>
+              <option value="L1 LMD">L1 LMD</option>
+              <option value="L2 LMD">L2 LMD</option>
+              <option value="L3 LMD">L3 LMD</option>
+              <option value="M1">Master 1</option>
+              <option value="M2">Master 2</option>
+            </select>
+          </div>
+
+          <!-- Liste des créneaux -->
+          <div class="space-y-3 overflow-y-auto max-h-[400px]">
+            <template x-if="schedules.length === 0">
+              <div class="text-center py-12 text-gray-500">
+                <i class="fa-solid fa-calendar-minus text-3xl mb-2"></i>
+                <p>Aucun horaire programmé pour cette promotion.</p>
+              </div>
+            </template>
+            <template x-for="item in schedules" :key="item.id">
+              <div class="glass-panel p-4 flex justify-between items-center border-l-4 border-cyan-500 bg-white/2">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span :class="item.type === 'Examen' ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20' : 'bg-blue-500/10 text-blue-400 border border-blue-500/20'" class="px-2 py-0.5 text-[10px] font-bold rounded uppercase" x-text="item.type"></span>
+                    <span class="text-xs text-gray-400" x-text="item.promotion"></span>
+                  </div>
+                  <h4 class="text-sm font-semibold text-white" x-text="item.courseName"></h4>
+                  <p class="text-xs text-gray-400">
+                    <i class="fa-solid fa-door-open mr-1 text-cyan-500"></i> Salle: <span x-text="item.classroom"></span>
+                  </p>
+                </div>
+                <div class="text-right space-y-1">
+                  <span class="text-xs font-bold text-cyan-400" x-text="item.dayOfWeek"></span>
+                  <div class="text-xs text-gray-300">
+                    <i class="fa-regular fa-clock mr-1"></i> <span x-text="item.startTime"></span> - <span x-text="item.endTime"></span>
+                  </div>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
+
+        <!-- Communiqués Officiels (1 col) -->
+        <div class="glass-panel p-6 space-y-6">
+          <h3 class="title-font text-xl font-bold text-white border-b border-white/5 pb-4 flex items-center gap-2">
+            <i class="fa-solid fa-bullhorn text-cyan-400"></i> Communiqués récents
+          </h3>
+          
+          <div class="space-y-4 overflow-y-auto max-h-[400px] pr-2">
+            <template x-if="communiques.length === 0">
+              <div class="text-center py-12 text-gray-500">
+                <i class="fa-solid fa-comment-slash text-3xl mb-2"></i>
+                <p>Aucun communiqué disponible pour le moment.</p>
+              </div>
+            </template>
+            <template x-for="item in communiques" :key="item.id">
+              <div class="p-4 rounded-lg bg-white/3 border border-white/5 hover:border-white/10 transition duration-200 space-y-2">
+                <div class="flex justify-between items-start">
+                  <span class="text-[10px] text-gray-400" x-text="new Date(item.createdAt).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short', year: 'numeric'})"></span>
+                  <span :class="item.targetAudience === 'enseignants' ? 'bg-purple-500/10 text-purple-400' : (item.targetAudience === 'etudiants' ? 'bg-blue-500/10 text-blue-400' : 'bg-cyan-500/10 text-cyan-400')" class="px-2 py-0.5 text-[9px] font-bold rounded uppercase" x-text="item.targetAudience"></span>
+                </div>
+                <h4 class="text-xs font-bold text-white uppercase" x-text="item.title"></h4>
+                <p class="text-xs text-gray-300 leading-relaxed text-justify" x-text="item.content"></p>
+                <div class="text-[10px] text-cyan-400 font-medium text-right" x-text="item.author.name"></div>
+              </div>
+            </template>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 2. FORMULAIRE DE PRE-INSCRIPTION (STUDENT ONLINE) -->
+    <div x-show="activeTab === 'pre-register'" x-transition class="max-w-2xl mx-auto glass-panel p-8">
+      <div class="text-center space-y-2 mb-6">
+        <i class="fa-solid fa-file-signature text-4xl text-gradient"></i>
+        <h2 class="title-font text-2xl font-bold text-white">Formulaire de Pré-inscription en ligne</h2>
+        <p class="text-sm text-gray-400">Pour les nouveaux étudiants souhaitant s'inscrire à l'ULCK. Les données seront examinées par l'appariteur pour attribution de matricule.</p>
+      </div>
+
+      <form @submit.prevent="submitPreRegister()" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-gray-300">Nom <span class="text-red-500">*</span></label>
+            <input type="text" x-model="formPreReg.nom" required class="w-full glass-input px-4 py-2.5 text-sm" placeholder="ex: Kambale">
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-gray-300">Prénom <span class="text-red-500">*</span></label>
+            <input type="text" x-model="formPreReg.prenom" required class="w-full glass-input px-4 py-2.5 text-sm" placeholder="ex: Justin">
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-xs font-semibold text-gray-300">Adresse E-mail <span class="text-red-500">*</span></label>
+          <input type="email" x-model="formPreReg.email" required class="w-full glass-input px-4 py-2.5 text-sm" placeholder="ex: justin@gmail.com">
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-xs font-semibold text-gray-300">Téléphone Mobile</label>
+          <input type="tel" x-model="formPreReg.phone" class="w-full glass-input px-4 py-2.5 text-sm" placeholder="ex: +243990001111">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-gray-300">Option d'étude <span class="text-red-500">*</span></label>
+            <select x-model="formPreReg.option" required class="w-full glass-input px-4 py-2.5 text-sm">
+              <option value="">Sélectionner l'option</option>
+              <option value="Médecine">Médecine Générale</option>
+              <option value="Informatique de Gestion">Informatique de Gestion</option>
+              <option value="Droit">Sciences Juridiques / Droit</option>
+              <option value="Sciences Commerciales">Sciences Commerciales & Gestion</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-gray-300">Promotion <span class="text-red-500">*</span></label>
+            <select x-model="formPreReg.promotion" required class="w-full glass-input px-4 py-2.5 text-sm">
+              <option value="">Sélectionner la promotion</option>
+              <option value="L1 LMD">L1 LMD</option>
+              <option value="L2 LMD">L2 LMD</option>
+              <option value="L3 LMD">L3 LMD</option>
+              <option value="M1">Master 1</option>
+              <option value="M2">Master 2</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-4">
+          <button type="submit" class="w-full py-3 bg-gradient-to-r from-blue-600 to-cyan-500 hover:opacity-95 text-white font-semibold rounded-lg shadow-lg transition-all flex items-center justify-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Soumettre la pré-inscription
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 3. ACTIVER MON COMPTE ETUDIANT -->
+    <div x-show="activeTab === 'activate'" x-transition class="max-w-md mx-auto glass-panel p-8">
+      <div class="text-center space-y-2 mb-6">
+        <i class="fa-solid fa-user-plus text-4xl text-gradient"></i>
+        <h2 class="title-font text-2xl font-bold text-white">Activer mon compte Étudiant</h2>
+        <p class="text-sm text-gray-400">Associez votre matricule officiel délivré par l'apparition pour créer vos accès au portail en ligne.</p>
+      </div>
+
+      <form @submit.prevent="submitActivation()" class="space-y-4">
+        <div class="space-y-1">
+          <label class="text-xs font-semibold text-gray-300">Numéro Matricule ULCK <span class="text-red-500">*</span></label>
+          <input type="text" x-model="formActivation.matricule" required class="w-full glass-input px-4 py-2.5 text-sm" placeholder="ex: MED2023-015-26">
+          <p class="text-[10px] text-gray-400">Le matricule doit correspondre exactement à celui enregistré à l'apparition.</p>
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-xs font-semibold text-gray-300">Adresse E-mail <span class="text-red-500">*</span></label>
+          <input type="email" x-model="formActivation.email" required class="w-full glass-input px-4 py-2.5 text-sm" placeholder="ex: monadresse@gmail.com">
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-xs font-semibold text-gray-300">Mot de passe de connexion <span class="text-red-500">*</span></label>
+          <input type="password" x-model="formActivation.password" required class="w-full glass-input px-4 py-2.5 text-sm" placeholder="Choisissez un mot de passe sécurisé">
+        </div>
+
+        <div class="pt-4">
+          <button type="submit" class="w-full py-3 bg-gradient-to-r from-blue-600 to-cyan-500 hover:opacity-95 text-white font-semibold rounded-lg shadow-lg transition-all flex items-center justify-center gap-2">
+            <i class="fa-solid fa-check-double"></i> Créer et Activer le compte
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 4. CONNEXION SYSTEME -->
+    <div x-show="activeTab === 'login'" x-transition class="max-w-md mx-auto glass-panel p-8">
+      <div class="text-center space-y-2 mb-6">
+        <i class="fa-solid fa-lock text-4xl text-gradient"></i>
+        <h2 class="title-font text-2xl font-bold text-white">Connexion au Portail Académique</h2>
+        <p class="text-sm text-gray-400">Connectez-vous pour accéder à votre espace de travail personnel.</p>
+      </div>
+
+      <form @submit.prevent="submitLogin()" class="space-y-4">
+        <div class="space-y-1">
+          <label class="text-xs font-semibold text-gray-300">Adresse E-mail de connexion</label>
+          <input type="email" x-model="formLogin.email" required class="w-full glass-input px-4 py-2.5 text-sm" placeholder="ex: kambale@ulck.edu.cd">
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-xs font-semibold text-gray-300">Mot de passe</label>
+          <input type="password" x-model="formLogin.password" required class="w-full glass-input px-4 py-2.5 text-sm" placeholder="Mot de passe">
+        </div>
+
+        <div class="pt-4">
+          <button type="submit" class="w-full py-3 bg-gradient-to-r from-blue-600 to-cyan-500 hover:opacity-95 text-white font-semibold rounded-lg shadow-lg transition-all flex items-center justify-center gap-2">
+            <i class="fa-solid fa-right-to-bracket"></i> S'authentifier
+          </button>
+        </div>
+      </form>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="glass-panel mx-4 mb-4 p-4 text-center text-xs text-gray-500">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-2">
+      <p>&copy; 2026 Université Libre du Congo-Kivu (ULCK). Tous droits réservés.</p>
+      <p class="flex items-center gap-2">
+        <span>Conçu par Mumbere Paluku Chris - TFC 2026</span>
+        <span class="text-gray-700">|</span>
+        <span class="text-cyan-400 font-semibold"><i class="fa-solid fa-shield-halved"></i> Système Académique Sécurisé</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- SCRIPT API CLIENT -->
+  <script>
+    function portalApp() {
+      return {
+        activeTab: 'home',
+        alert: {
+          show: false,
+          type: 'success',
+          message: ''
+        },
+        // Données publiques
+        communiques: [],
+        schedules: [],
+        scheduleFilter: 'Tous',
+        // Formulaires
+        formPreReg: {
+          nom: '',
+          prenom: '',
+          email: '',
+          phone: '',
+          option: '',
+          promotion: ''
+        },
+        formActivation: {
+          matricule: '',
+          email: '',
+          password: ''
+        },
+        formLogin: {
+          email: '',
+          password: ''
+        },
+
+        init() {
+          // Rediriger si déjà connecté
+          if (localStorage.getItem('token')) {
+            window.location.href = 'dashboard.html';
+          }
+          this.fetchPublicData();
+        },
+
+        showAlert(type, message) {
+          this.alert.show = true;
+          this.alert.type = type;
+          this.alert.message = message;
+          setTimeout(() => {
+            this.alert.show = false;
+          }, 8000);
+        },
+
+        async fetchPublicData() {
+          try {
+            const commRes = await fetch('/api/public/communiques');
+            if (commRes.ok) this.communiques = await commRes.json();
+            
+            this.fetchSchedules();
+          } catch (e) {
+            console.error('Erreur de chargement des données publiques:', e);
+          }
+        },
+
+        async fetchSchedules() {
+          try {
+            let url = '/api/public/schedules';
+            if (this.scheduleFilter !== 'Tous') {
+              url += `?promotion=${encodeURIComponent(this.scheduleFilter)}`;
+            }
+            const schedRes = await fetch(url);
+            if (schedRes.ok) this.schedules = await schedRes.json();
+          } catch (e) {
+            console.error('Erreur de chargement des horaires:', e);
+          }
+        },
+
+        async submitPreRegister() {
+          try {
+            const res = await fetch('/api/auth/pre-register', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(this.formPreReg)
+            });
+            const data = await res.json();
+            if (res.ok) {
+              this.showAlert('success', data.message);
+              // Réinitialiser le formulaire
+              this.formPreReg = { nom: '', prenom: '', email: '', phone: '', option: '', promotion: '' };
+              this.activeTab = 'home';
+              this.fetchPublicData();
+            } else {
+              this.showAlert('error', data.error);
+            }
+          } catch (e) {
+            this.showAlert('error', 'Erreur de connexion avec le serveur académique.');
+          }
+        },
+
+        async submitActivation() {
+          try {
+            const res = await fetch('/api/auth/register', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(this.formActivation)
+            });
+            const data = await res.json();
+            if (res.ok) {
+              this.showAlert('success', data.message);
+              this.formActivation = { matricule: '', email: '', password: '' };
+              this.activeTab = 'login';
+            } else {
+              this.showAlert('error', data.error);
+            }
+          } catch (e) {
+            this.showAlert('error', 'Erreur lors de la validation du compte.');
+          }
+        },
+
+        async submitLogin() {
+          try {
+            const res = await fetch('/api/auth/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(this.formLogin)
+            });
+            const data = await res.json();
+            if (res.ok) {
+              localStorage.setItem('token', data.token);
+              localStorage.setItem('user', JSON.stringify(data.user));
+              if (data.details) {
+                localStorage.setItem('roleDetails', JSON.stringify(data.details));
+              }
+              // Rediriger vers le dashboard
+              window.location.href = 'dashboard.html';
+            } else {
+              this.showAlert('error', data.error);
+            }
+          } catch (e) {
+            this.showAlert('error', 'Connexion au serveur impossible.');
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>
