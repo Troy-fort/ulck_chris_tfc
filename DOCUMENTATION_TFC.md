@@ -1,4 +1,4 @@
-# UNIVERSITÉ LIBRE DU CONGO-KIVU (ULCK)
+# Université La Salle Au Congo-Kinshasa
 ## FACULTÉ DES SCIENCES APPLIQUÉES & INFORMATIQUE
 ### DÉPARTEMENT D'INFORMATIQUE DE GESTION
 
@@ -7,7 +7,7 @@
 </p>
 
 # CONCEPTION ET IMPLÉMENTATION D'UN PORTAIL NUMÉRIQUE INTÉGRÉ POUR LA GESTION DES INSCRIPTIONS, DES PAIEMENTS DE FRAIS ET DE LA PUBLICATION DES RÉSULTATS ACADÉMIQUES
-## - Cas de l'Université Libre du Congo-Kivu (ULCK) -
+## - Cas de l'université La Salle Au Congo-Kinshasa -
 
 ---
 
@@ -32,7 +32,7 @@ L'application est construite selon une architecture moderne d'**API REST (Backen
 
 ## 1. INTRODUCTION ET PROBLÉMATIQUE
 
-La gestion académique au sein des établissements d'enseignement supérieur en République Démocratique du Congo fait face à une exigence accrue de numérisation. À l'Université Libre du Congo-Kivu (ULCK), le suivi manuel des dossiers d'inscription des étudiants, la vérification des frais académiques et la publication des cotes d'examens présentent d'importantes faiblesses opérationnelles :
+La gestion académique au sein des établissements d'enseignement supérieur en République Démocratique du Congo fait face à une exigence accrue de numérisation. À l'Université La Salle Au Congo-Kinshasa (ULCK), le suivi manuel des dossiers d'inscription des étudiants, la vérification des frais académiques et la publication des cotes d'examens présentent d'importantes faiblesses opérationnelles :
 *   **Risque d'erreurs humaines** : Durant l'année académique 2024-2025, des erreurs humaines involontaires de saisie ont conduit à des anomalies financières (étudiants en règle déclarés endettés).
 *   **Déplacements superflus** : Les étudiants sont contraints de se déplacer physiquement sur le campus uniquement pour consulter les plannings de cours ou les résultats d'examens affichés sur des valves physiques.
 *   **Manque de traçabilité des flux de trésorerie** : Les paiements des frais d'études ou la paie des enseignants par des voies traditionnelles ne laissent pas toujours des traces numériques auditables instantanément.
